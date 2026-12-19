@@ -21,7 +21,8 @@ Write-Host "Rodando os testes..." -ForegroundColor Cyan
 & .venv\Scripts\python -m pytest -q
 if ($LASTEXITCODE -ne 0) { throw 'Testes falharam: nada foi enviado.' }
 
-(Get-Content $arquivo -Raw) -replace 'VERSAO = "[^"]+"', "VERSAO = `"$Versao`"" | Set-Content $arquivo -NoNewline -Encoding utf8
+$texto = (Get-Content $arquivo -Raw -Encoding UTF8) -replace 'VERSAO = "[^"]+"', "VERSAO = `"$Versao`""
+[IO.File]::WriteAllText((Resolve-Path $arquivo), $texto)   # UTF-8 sem BOM (Set-Content do PS 5.1 poria BOM)
 git add -A
 git commit -m "Versao $Versao"
 git tag "v$Versao"
