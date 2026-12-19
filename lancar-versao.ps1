@@ -31,4 +31,4 @@ git push origin "v$Versao"
 
 Write-Host ''
 Write-Host "Enviado! O GitHub esta gerando a versao $Versao (leva uns 5 minutos)." -ForegroundColor Green
-Write-Host "Acompanhar: gh run watch   |   Pronto em: https://github.com/Dioguim33/depara-pedidos/releases"
+Write-Host "Acompanhar: gh run watch   |   Pronto em: https://github.com/Dioguim33/ConvertePedido/releases"

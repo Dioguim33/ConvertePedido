@@ -32,5 +32,5 @@ def test_segundo_pedido_no_mesmo_dia_e_mesmo_pedido_de_novo(tmp_path):
 
 def test_pasta_base():
     assert pasta_pedidos({"pasta_pedidos": r"D:\Pedidos"}) == Path(r"D:\Pedidos")
-    assert pasta_pedidos({}).name == "De-Para Pedidos"
+    assert pasta_pedidos({}).name == "ConvertePedido"
     assert downloads().name.lower() in ("downloads", "transferências")

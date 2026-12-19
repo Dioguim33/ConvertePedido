@@ -4,7 +4,7 @@ __pycache__/
 build/
 dist/
 *.spec
-DeParaPedidos.zip
+ConvertePedido.zip
 
 # Dados reais de clientes (pedidos, preços, CNPJs): NUNCA no GitHub, o repositório é público.
 # Os testes que usam esses arquivos são pulados quando eles não existem (tests/conftest.py).

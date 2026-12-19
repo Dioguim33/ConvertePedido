@@ -1,4 +1,4 @@
-"""Janela principal: menu lateral com as duas etapas — preparar o pedido e colocar os preços."""
+"""ConvertePedido — janela principal: menu lateral com as duas etapas, preparar o pedido e colocar os preços."""
 import os
 import re
 import threading
@@ -100,7 +100,7 @@ class App(ctk.CTk):
     def __init__(self):
         ctk.set_appearance_mode("light")   # o programa foi desenhado claro, mesmo com o Windows no modo escuro
         super().__init__(fg_color=FUNDO)
-        self.title(f"De-Para de Pedidos {VERSAO}")
+        self.title(f"ConvertePedido {VERSAO}")
         self.geometry("1280x720")
         self.minsize(1100, 640)
         self.after(0, lambda: self.state("zoomed"))
@@ -135,8 +135,8 @@ class App(ctk.CTk):
         lateral.pack(side="left", fill="y")
         lateral.pack_propagate(False)
 
-        rotulo(lateral, "De-Para", 22, "bold", "white", anchor="w").pack(fill="x", padx=22, pady=(24, 0))
-        rotulo(lateral, "de Pedidos", 14, cor=LATERAL_TEXTO, anchor="w").pack(fill="x", padx=22)
+        rotulo(lateral, "ConvertePedido", 21, "bold", "white", anchor="w").pack(fill="x", padx=22, pady=(24, 0))
+        rotulo(lateral, "pedido do cliente → sistema", 12, cor=LATERAL_TEXTO, anchor="w").pack(fill="x", padx=22)
 
         self._secao(lateral, "Etapas")
         self.nav = {}
@@ -217,7 +217,7 @@ class App(ctk.CTk):
                                                 "Seus clientes, fatores e pedidos não se perdem."):
             return
         try:
-            atualizador.iniciar_atualizacao(cfg.pasta_programa())
+            atualizador.iniciar_atualizacao(cfg.pasta_programa(), self.versao_nova)
         except OSError as e:
             messagebox.showerror("Atualizar", f"Não consegui abrir o atualizador.\n\n{e}")
             return

@@ -1,4 +1,4 @@
-"""Onde os pedidos ficam guardados: Documentos\\De-Para Pedidos\\<Cliente>\\<AAAA-MM-DD>\\.
+"""Onde os pedidos ficam guardados: Documentos\\ConvertePedido\\<Cliente>\\<AAAA-MM-DD>\\.
 
 Ele baixa tudo pelo WhatsApp Web (pasta Downloads); o programa copia o pedido para a pasta
 organizada e grava lá as planilhas geradas e a planilha com preço.
@@ -11,7 +11,7 @@ from pathlib import Path
 
 from core.util import nome_arquivo_seguro
 
-NOME_PASTA = "De-Para Pedidos"
+NOME_PASTA = "ConvertePedido"
 # pastas do Windows (o OneDrive pode mudar Documentos de lugar; pergunta ao Windows onde está)
 DOCUMENTOS = "{FDD39AD0-238F-46AF-ADB4-6C85480369C7}"
 DOWNLOADS = "{374DE290-123F-4565-9164-39C4925E467B}"
@@ -45,7 +45,7 @@ def downloads() -> Path:
 
 
 def pasta_pedidos(config: dict) -> Path:
-    """config.json pode trocar o lugar ("pasta_pedidos"); o padrão é Documentos\\De-Para Pedidos."""
+    """config.json pode trocar o lugar ("pasta_pedidos"); o padrão é Documentos\\ConvertePedido."""
     escolhida = str(config.get("pasta_pedidos") or "").strip()
     return Path(escolhida) if escolhida else pasta_do_windows(DOCUMENTOS, "Documents") / NOME_PASTA
 

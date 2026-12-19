@@ -1,7 +1,7 @@
-DE-PARA DE PEDIDOS — como usar
-================================
+CONVERTEPEDIDO — como usar
+==========================
 
-Abra o programa pelo atalho "DeParaPedidos".
+Abra o programa pelo atalho "ConvertePedido" na Área de Trabalho.
 No menu escuro à esquerda ficam as duas etapas (1 e 2) e os cadastros.
 
 ATALHOS: Ctrl+O abre um pedido · Ctrl+G gera as planilhas (ou coloca os preços na etapa 2)
@@ -11,8 +11,8 @@ ATALHOS: Ctrl+O abre um pedido · Ctrl+G gera as planilhas (ou coloca os preços
 ONDE FICAM OS ARQUIVOS
 ----------------------
 Tudo de cada pedido fica numa pasta só, separado por cliente e por dia:
-   Documentos\De-Para Pedidos\<Cliente>\<ano-mês-dia>\
-   ex.: Documentos\De-Para Pedidos\Mercado Exemplo (201.001)\2026-12-19\
+   Documentos\ConvertePedido\<Cliente>\<ano-mês-dia>\
+   ex.: Documentos\ConvertePedido\Mercado Exemplo (201.001)\2026-12-19\
 Lá dentro: uma cópia do pedido que o cliente mandou (o original continua em Downloads),
 a planilha editada, as planilhas modelo, os PDFs que o sistema devolveu e a planilha
 COM PRECO. Outro pedido do mesmo cliente no mesmo dia vai para "2026-12-19 (2)".

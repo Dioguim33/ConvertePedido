@@ -1,5 +1,6 @@
 # Ao enviar uma tag v1.2.3 (lancar-versao.bat faz isso): testa, gera o .exe e publica em Releases.
-# O instalador e o botão "Atualizar" baixam sempre releases/latest/download/DeParaPedidos.zip.
+# Cada versão publicada leva o .zip do programa e o seu próprio instalar.ps1: o instalador e o botão
+# "Atualizar" usam o da versão publicada, nunca o da branch main.
 name: Publicar versão
 
 on:
@@ -40,9 +41,9 @@ jobs:
 
       - name: Compactar
         shell: pwsh
-        run: Compress-Archive -Path dist\DeParaPedidos -DestinationPath DeParaPedidos.zip
+        run: Compress-Archive -Path dist\ConvertePedido -DestinationPath ConvertePedido.zip
 
       - name: Publicar
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${{ github.ref_name }}" DeParaPedidos.zip --title "Versão ${{ github.ref_name }}" --generate-notes
+        run: gh release create "${{ github.ref_name }}" ConvertePedido.zip instalar.ps1 --title "Versão ${{ github.ref_name }}" --generate-notes

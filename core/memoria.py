@@ -5,6 +5,7 @@ Fator = quantas unidades vão em uma embalagem de venda.
 """
 import json
 import os
+import shutil
 import sqlite3
 from datetime import datetime
 from pathlib import Path
@@ -12,11 +13,19 @@ from pathlib import Path
 from core.util import formatar_cnpj, normalizar_codigo, normalizar_texto
 
 
+PASTA = "ConvertePedido"
+PASTA_ANTIGA = "DeParaPedidos"   # nome do programa até a versão 1.1
+
+
 def caminho_padrao() -> Path:
-    base = os.environ.get("LOCALAPPDATA") or str(Path.home())
-    pasta = Path(base) / "DeParaPedidos"
+    base = Path(os.environ.get("LOCALAPPDATA") or Path.home())
+    pasta = base / PASTA
     pasta.mkdir(parents=True, exist_ok=True)
-    return pasta / "memoria.db"
+    memoria = pasta / "memoria.db"
+    antiga = base / PASTA_ANTIGA / "memoria.db"
+    if not memoria.exists() and antiga.exists():
+        shutil.copy2(antiga, memoria)   # traz fatores e clientes do nome antigo; a antiga fica de reserva
+    return memoria
 
 
 class Memoria:

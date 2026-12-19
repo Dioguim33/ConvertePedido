@@ -1,7 +1,8 @@
 """Atualização pelo GitHub: compara a versão instalada com a última publicada e roda o instalador.
 
-O instalador (instalar.ps1, na raiz do repositório) é o mesmo da primeira instalação: fecha o
-programa, baixa a última versão, troca os arquivos sem apagar clientes.txt/config.json e abre de novo.
+O instalador (instalar.ps1) é o mesmo da primeira instalação: fecha o programa, baixa a versão,
+troca os arquivos sem apagar clientes.txt/config.json e abre de novo. Ele é baixado de dentro da
+versão publicada (Releases), não da branch main: só o que foi lançado de propósito chega ao usuário.
 """
 import json
 import re
@@ -13,7 +14,6 @@ from pathlib import Path
 from core.versao import REPOSITORIO, VERSAO
 
 URL_ULTIMA = f"https://api.github.com/repos/{REPOSITORIO}/releases/latest"
-URL_INSTALADOR = f"https://raw.githubusercontent.com/{REPOSITORIO}/main/instalar.ps1"
 
 
 def numero(versao: str) -> tuple[int, ...]:
@@ -23,7 +23,7 @@ def numero(versao: str) -> tuple[int, ...]:
 
 def ultima_versao(timeout: float = 6) -> str | None:
     """Última versão publicada, ou None sem internet / sem nenhuma versão publicada."""
-    pedido = urllib.request.Request(URL_ULTIMA, headers={"User-Agent": "DeParaPedidos",
+    pedido = urllib.request.Request(URL_ULTIMA, headers={"User-Agent": "ConvertePedido",
                                                          "Accept": "application/vnd.github+json"})
     try:
         with urllib.request.urlopen(pedido, timeout=timeout) as resposta:
@@ -41,13 +41,18 @@ def instalado() -> bool:
     return bool(getattr(sys, "frozen", False))
 
 
-def comando_atualizar(pasta: Path) -> list[str]:
+def url_instalador(versao: str) -> str:
+    return f"https://github.com/{REPOSITORIO}/releases/download/v{versao}/instalar.ps1"
+
+
+def comando_atualizar(pasta: Path, versao: str) -> list[str]:
     destino = str(pasta).replace("'", "''")
-    script = (f"$env:DEPARA_DESTINO = '{destino}'; Start-Sleep -Seconds 2; "
-              f"irm '{URL_INSTALADOR}' | iex")
+    script = ("[Net.ServicePointManager]::SecurityProtocol = 'Tls12'; "
+              f"$env:CONVERTE_DESTINO = '{destino}'; $env:CONVERTE_VERSAO = '{versao}'; Start-Sleep -Seconds 2; "
+              f"iex ((New-Object Net.WebClient).DownloadString('{url_instalador(versao)}'))")
     return ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script]
 
 
-def iniciar_atualizacao(pasta: Path) -> None:
-    """Abre o PowerShell com o instalador; o programa deve fechar logo depois para liberar os arquivos."""
-    subprocess.Popen(comando_atualizar(pasta), creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0))
+def iniciar_atualizacao(pasta: Path, versao: str) -> None:
+    """Abre o PowerShell com o instalador da versão nova; o programa fecha logo depois para liberar os arquivos."""
+    subprocess.Popen(comando_atualizar(pasta, versao), creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0))

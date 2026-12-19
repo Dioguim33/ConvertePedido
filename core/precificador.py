@@ -1,4 +1,4 @@
-"""Coloca os preços do PDF no arquivo original do cliente (o de-para)."""
+"""Coloca os preços do PDF no arquivo original do cliente (o de-para do pedido)."""
 import math
 from copy import copy
 from dataclasses import dataclass

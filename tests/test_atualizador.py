@@ -1,7 +1,7 @@
-"""Comparação de versões e comando que chama o instalador."""
+"""Comparação de versões e comando que chama o instalador da versão publicada."""
 from pathlib import Path
 
-from core.atualizador import comando_atualizar, numero, tem_nova
+from core.atualizador import comando_atualizar, numero, tem_nova, url_instalador
 
 
 def test_compara_versoes():
@@ -11,8 +11,10 @@ def test_compara_versoes():
     assert not tem_nova(None, "1.1.0")
 
 
-def test_comando_instala_na_pasta_atual():
-    cmd = comando_atualizar(Path(r"C:\Users\Zé D'Ávila\Programas\DeParaPedidos"))
+def test_comando_usa_o_instalador_da_versao_publicada():
+    cmd = comando_atualizar(Path(r"C:\Users\Zé D'Ávila\Programas\ConvertePedido"), "1.2.0")
     assert cmd[:5] == ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"]
-    assert "$env:DEPARA_DESTINO = 'C:\\Users\\Zé D''Ávila\\Programas\\DeParaPedidos'" in cmd[5]   # aspas escapadas
-    assert cmd[5].endswith("instalar.ps1' | iex")
+    assert "$env:CONVERTE_DESTINO = 'C:\\Users\\Zé D''Ávila\\Programas\\ConvertePedido'" in cmd[5]  # aspas escapadas
+    assert "$env:CONVERTE_VERSAO = '1.2.0'" in cmd[5]
+    assert url_instalador("1.2.0") in cmd[5] and "/releases/download/v1.2.0/instalar.ps1" in url_instalador("1.2.0")
+    assert "/main/" not in cmd[5]                     # nunca o que está na branch main
