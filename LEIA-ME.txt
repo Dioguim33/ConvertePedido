@@ -1,0 +1,89 @@
+DE-PARA DE PEDIDOS — como usar
+================================
+
+Abra o programa pelo atalho "DeParaPedidos".
+No menu escuro à esquerda ficam as duas etapas (1 e 2) e os cadastros.
+
+ATALHOS: Ctrl+O abre um pedido · Ctrl+G gera as planilhas (ou coloca os preços na etapa 2)
+         F3 vai para o próximo item a conferir · Ctrl+F busca um produto
+
+
+ONDE FICAM OS ARQUIVOS
+----------------------
+Tudo de cada pedido fica numa pasta só, separado por cliente e por dia:
+   Documentos\De-Para Pedidos\<Cliente>\<ano-mês-dia>\
+   ex.: Documentos\De-Para Pedidos\Mercado Exemplo (201.001)\2026-12-19\
+Lá dentro: uma cópia do pedido que o cliente mandou (o original continua em Downloads),
+a planilha editada, as planilhas modelo, os PDFs que o sistema devolveu e a planilha
+COM PRECO. Outro pedido do mesmo cliente no mesmo dia vai para "2026-12-19 (2)".
+Para abrir essa pasta: botão "Pasta dos pedidos" no menu à esquerda.
+As janelas de abrir arquivo já começam na pasta Downloads (onde o WhatsApp salva).
+
+
+ETAPA 1 — PREPARAR PEDIDO
+-------------------------
+1. Clique em "Abrir pedido..." (ou aperte Ctrl+O) e escolha a planilha baixada do sistema do cliente.
+   Também aceita o pedido em PDF, de qualquer sistema, desde que tenha uma tabela com
+   código de barras, descrição e quantidade. O cliente é escolhido sozinho pelo CNPJ do PDF
+   (ou pelo código do cliente, quando o PDF não traz CNPJ), e o programa cria uma planilha
+   .xlsx com o mesmo nome ao lado do PDF (é nela que a etapa 2 coloca os preços depois).
+   PDF de um modelo novo: se o programa não entender as colunas sozinho, abre a tela
+   "Colunas do PDF". Escolha o que é cada coluna (código de barras, descrição, quantidade...)
+   e confira os itens que aparecem embaixo. Clique em "Usar estas colunas": o programa
+   guarda e, nos próximos pedidos desse modelo, lê sozinho.
+   A mesma tela aparece (se você quiser) quando a soma das quantidades não bate com o total
+   do PDF.
+   PDF que só tem "Cód.PLU" (código interno da loja) não serve: peça ao comprador o
+   pedido com código de barras.
+2. Escolha o cliente: a lista de lojas abre sozinha, com as colunas Nome, Código e CNPJ.
+   Digite parte do nome, do código (ex.: 207) ou do CNPJ (ex.: 0001), selecione e aperte
+   Enter. O CNPJ é preenchido sozinho. Para trocar depois, use o botão "Escolher...".
+   Loja nova: clique em "+ Novo cliente" (na lista) ou em "Adicionar cliente..." (no menu
+   à esquerda). Preencha nome, código (opcional) e CNPJ e clique em "Salvar cliente".
+   O programa confere o CNPJ na hora e grava o cliente também no arquivo clientes.txt.
+   Dica: se você buscar um nome que não existe e apertar Enter, o cadastro já abre
+   com esse nome preenchido.
+   Nome errado? Selecione o cliente na lista e clique em "Editar cliente...".
+   Pedido em PDF com CNPJ que não está na lista: o programa pergunta se quer cadastrar.
+   Lista grande de lojas novas: use "Importar lista de clientes..." no menu à esquerda.
+   A DATA (vai no nome da pasta e das planilhas) já vem com o dia de hoje. Para trocar,
+   clique nela: abre um calendário. Use ‹ › para mudar o mês e clique no dia.
+3. Confira a tabela:
+   - Fator = quantas unidades vão em uma embalagem de venda.
+       1  = vende por unidade
+       12 = dúzia / caixa com 12
+       6  = caixa com 6 ... e assim por diante.
+   - Linha AMARELA = produto que o programa ainda não conhece. Confira o fator.
+   - Célula VERMELHA = a quantidade do cliente não fecha a embalagem (ex.: 25 un em caixa de 12).
+   - Para mudar, clique duas vezes na célula de Fator (ou Qtd venda), digite e aperte Enter.
+     O programa recalcula sozinho e LEMBRA o fator para os próximos pedidos.
+   - Atalho para conferir rápido: aperte F3 (ou clique em "Próximo a conferir"). O programa
+     pula para o próximo item amarelo/vermelho já na coluna Fator: digite o número e Enter.
+     Clicar no contador "novos" ou "não fecham" também pula só para esses itens.
+   - Para achar um produto, digite o código ou parte da descrição na busca (Ctrl+F) e Enter.
+4. Clique em "Gerar planilhas" (ou Ctrl+G). O programa pergunta em quantos itens dividir cada planilha
+   (ex.: pedido de 140 itens, digite 70 para gerar duas de 70). Enquanto você digita, ele
+   mostra como vai ficar. O sistema costuma aceitar no máximo 100 itens por planilha.
+   Ele cria a pasta do pedido (veja "Onde ficam os arquivos") com:
+   - a planilha editada (letra grande, em ordem alfabética), para você visualizar;
+   - as planilhas modelo, para mandar ao celular.
+   No fim aparece uma faixa verde embaixo com o botão "Abrir pasta".
+
+Dica: "Aprender de planilha antiga...", no menu à esquerda, lê planilhas que você já fez
+à mão e aprende os fatores delas de uma vez.
+
+
+ETAPA 2 — COLOCAR PREÇOS
+------------------------
+1. A planilha original do cliente já vem escolhida se você usou a etapa 1 (ou clique em "Escolher...").
+2. Em "PDF(s) devolvidos pelo sistema", clique em "Escolher..." e escolha o(s) PDF(s) que o celular devolveu
+   (pode escolher vários de uma vez, um para cada planilha modelo).
+3. Clique em "Colocar preços" (ou Ctrl+G) e escolha onde salvar.
+   - O programa coloca o preço UNITÁRIO na coluna "Valor Unitario" do arquivo do cliente
+     (preço da caixa ÷ fator).
+   - Linha VERMELHA = SEM PRODUTO (não veio no PDF), fica sem preço.
+   - Linha AMARELA = confira: quantidade do PDF diferente da enviada ou embalagem do PDF
+     diferente do fator usado.
+   - F3 ou os contadores "sem produto" / "para conferir" pulam direto para essas linhas.
+   - Se aparecer aviso em vermelho dizendo que a soma não bate com o "Total" do PDF,
+     algum item pode não ter sido lido — confira antes de mandar ao cliente.

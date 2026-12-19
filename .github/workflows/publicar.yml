@@ -1,0 +1,48 @@
+# Ao enviar uma tag v1.2.3 (lancar-versao.bat faz isso): testa, gera o .exe e publica em Releases.
+# O instalador e o botão "Atualizar" baixam sempre releases/latest/download/DeParaPedidos.zip.
+name: Publicar versão
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Conferir versão
+        shell: pwsh
+        run: |
+          $v = [regex]::Match((Get-Content core/versao.py -Raw), 'VERSAO = "([^"]+)"').Groups[1].Value
+          if ("v$v" -ne "${{ github.ref_name }}") { throw "core/versao.py diz $v, mas a tag é ${{ github.ref_name }}" }
+
+      - name: Preparar ambiente
+        run: |
+          python -m venv .venv
+          .venv\Scripts\python -m pip install --upgrade pip
+          .venv\Scripts\python -m pip install -r requirements.txt
+
+      - name: Testes
+        run: .venv\Scripts\python -m pytest -q
+
+      - name: Gerar o programa
+        shell: cmd
+        run: build.bat
+
+      - name: Compactar
+        shell: pwsh
+        run: Compress-Archive -Path dist\DeParaPedidos -DestinationPath DeParaPedidos.zip
+
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" DeParaPedidos.zip --title "Versão ${{ github.ref_name }}" --generate-notes

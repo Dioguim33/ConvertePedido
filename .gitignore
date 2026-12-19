@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+build/
+dist/
+*.spec
+DeParaPedidos.zip
+
+# Dados reais de clientes (pedidos, preços, CNPJs): NUNCA no GitHub, o repositório é público.
+# Os testes que usam esses arquivos são pulados quando eles não existem (tests/conftest.py).
+exemplos/
+modelos/
+validacao/
+clientes.txt
+
+# testes com pedidos e clientes reais (rodam só neste computador)
+tests/locais/
